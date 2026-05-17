@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>18EARF201 – Electronics for Robotics and Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:          #fdfaf5;
+    --surface:     #ffffff;
+    --surface-alt: #f7f3ec;
+    --primary:     #1a6b72;
+    --primary-lt:  #e6f4f5;
+    --primary-mid: #c4e4e6;
+    --accent:      #c4771a;
+    --accent-lt:   #fdf0dc;
+    --accent-mid:  #f5d9a0;
+    --ruby:        #a63232;
+    --ruby-lt:     #faeaea;
+    --ruby-mid:    #f0c4c4;
+    --ink:         #1c1c1e;
+    --ink-mid:     #444444;
+    --ink-soft:    #7a7a7a;
+    --border:      #ddd8ce;
+    --border-soft: #ede9e0;
+    --shadow-sm:   0 1px 4px rgba(0,0,0,0.07);
+    --shadow-md:   0 4px 18px rgba(0,0,0,0.09);
+    --radius:      10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Lato', sans-serif; font-size: 15px; line-height: 1.7; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f4a50 0%, #1a6b72 45%, #22878f 100%);
+    color: #fff; padding: 60px 64px 52px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content:''; position:absolute; right:-60px; bottom:-60px;
+    width:380px; height:380px; border-radius:50%; background:rgba(255,255,255,0.05); pointer-events:none;
+  }
+  .hero::before {
+    content:''; position:absolute; right:80px; top:-80px;
+    width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,0.04); pointer-events:none;
+  }
+  .hero-inner { position:relative; z-index:1; max-width:1080px; margin:0 auto; }
+  .hero-eyebrow {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22);
+    border-radius:40px; padding:5px 14px; font-family:'Source Code Pro',monospace;
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    color:rgba(255,255,255,0.85); margin-bottom:22px;
+  }
+  .hero-eyebrow span { width:6px; height:6px; border-radius:50%; background:#7de8ee; display:inline-block; }
+  .hero h1 {
+    font-family:'Playfair Display',serif; font-size:clamp(34px,4.5vw,58px);
+    font-weight:900; line-height:1.1; color:#fff; margin-bottom:10px;
+  }
+  .hero h1 em { font-style:italic; color:#a8e8ec; }
+  .hero-sub { font-size:14px; font-weight:300; color:rgba(255,255,255,0.62); margin-bottom:40px; letter-spacing:0.03em; }
+  .meta-strip {
+    display:flex; flex-wrap:wrap; gap:0;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15);
+    border-radius:var(--radius); overflow:hidden;
+  }
+  .meta-item { flex:1 1 130px; padding:14px 20px; border-right:1px solid rgba(255,255,255,0.1); transition:background 0.2s; }
+  .meta-item:last-child { border-right:none; }
+  .meta-item:hover { background:rgba(255,255,255,0.1); }
+  .meta-lbl { font-family:'Source Code Pro',monospace; font-size:9.5px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:4px; }
+  .meta-val { font-size:15px; font-weight:700; color:#fff; }
+
+  /* NAV */
+  .tab-nav { background:var(--surface); border-bottom:2px solid var(--border-soft); position:sticky; top:0; z-index:100; box-shadow:var(--shadow-sm); }
+  .tab-nav-inner { max-width:1080px; margin:0 auto; padding:0 64px; display:flex; gap:0; overflow-x:auto; }
+  .tab-btn {
+    flex-shrink:0; padding:14px 20px; font-family:'Lato',sans-serif;
+    font-size:13px; font-weight:700; letter-spacing:0.04em;
+    color:var(--ink-soft); background:none; border:none;
+    border-bottom:3px solid transparent; cursor:pointer;
+    transition:color 0.2s, border-color 0.2s; margin-bottom:-2px;
+  }
+  .tab-btn:hover { color:var(--primary); }
+  .tab-btn.active { color:var(--primary); border-bottom-color:var(--primary); }
+
+  /* PAGE */
+  .page { max-width:1080px; margin:0 auto; padding:0 64px 80px; }
+
+  /* SECTION HEAD */
+  .sec-head { display:flex; align-items:center; gap:14px; margin:52px 0 22px; }
+  .sec-badge { background:var(--primary); color:#fff; font-family:'Source Code Pro',monospace; font-size:10px; letter-spacing:0.1em; padding:4px 10px; border-radius:4px; flex-shrink:0; }
+  .sec-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--ink); }
+  .sec-line { flex:1; height:1px; background:var(--border); }
+
+  /* PHILOSOPHY */
+  .phil-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .phil-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:28px 26px; box-shadow:var(--shadow-sm); }
+  .phil-card.teal { background:var(--primary-lt); border-color:var(--primary-mid); }
+  .phil-card.amber { background:var(--accent-lt); border-color:var(--accent-mid); }
+  .phil-icon { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:14px; }
+  .teal .phil-icon { background:var(--primary); }
+  .amber .phil-icon { background:var(--accent); }
+  .phil-card h3 { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--ink); margin-bottom:10px; }
+  .phil-card p { font-size:13.5px; color:var(--ink-mid); line-height:1.72; }
+  .tag-cloud { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+  .tag { background:#fff; border:1.5px solid var(--accent-mid); color:var(--accent); font-family:'Source Code Pro',monospace; font-size:10.5px; letter-spacing:0.06em; padding:4px 10px; border-radius:20px; font-weight:500; }
+
+  /* UNITS */
+  .units-stack { display:flex; flex-direction:column; gap:22px; }
+  .unit-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); transition:box-shadow 0.2s; }
+  .unit-card:hover { box-shadow:var(--shadow-md); }
+  .unit-hdr { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:1.5px solid transparent; }
+  .unit-hdr-left { display:flex; align-items:center; gap:12px; }
+  .unit-pill { font-family:'Source Code Pro',monospace; font-size:10px; letter-spacing:0.12em; font-weight:500; padding:3px 10px; border-radius:20px; }
+  .unit-name { font-family:'Playfair Display',serif; font-size:15.5px; font-weight:700; color:var(--ink); }
+  .unit-hrs-badge { font-family:'Source Code Pro',monospace; font-size:11px; font-weight:500; padding:5px 13px; border-radius:20px; flex-shrink:0; }
+
+  .u1 .unit-hdr { background:var(--primary-lt); border-bottom-color:var(--primary-mid); }
+  .u1 .unit-pill { background:var(--primary); color:#fff; }
+  .u1 .unit-hrs-badge { background:var(--primary); color:#fff; }
+  .u2 .unit-hdr { background:var(--ruby-lt); border-bottom-color:var(--ruby-mid); }
+  .u2 .unit-pill { background:var(--ruby); color:#fff; }
+  .u2 .unit-hrs-badge { background:var(--ruby); color:#fff; }
+  .u3 .unit-hdr { background:var(--accent-lt); border-bottom-color:var(--accent-mid); }
+  .u3 .unit-pill { background:var(--accent); color:#fff; }
+  .u3 .unit-hrs-badge { background:var(--accent); color:#fff; }
+
+  .topic { display:grid; grid-template-columns:56px 1fr 56px; border-top:1px solid var(--border-soft); transition:background 0.15s; }
+  .topic:hover { background:var(--surface-alt); }
+  .t-num { display:flex; align-items:flex-start; justify-content:center; padding:20px 6px; font-family:'Source Code Pro',monospace; font-size:12px; font-weight:500; color:var(--ink-soft); border-right:1px solid var(--border-soft); }
+  .t-body { padding:18px 22px; }
+  .t-name { font-weight:700; font-size:14.5px; color:var(--ink); margin-bottom:6px; line-height:1.4; }
+  .t-desc { font-size:13px; color:var(--ink-mid); line-height:1.7; }
+  .t-hrs { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:20px 6px; border-left:1px solid var(--border-soft); }
+  .t-hrs-num { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; line-height:1; }
+  .t-hrs-lbl { font-family:'Source Code Pro',monospace; font-size:8.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); margin-top:3px; }
+  .u1 .t-hrs-num { color:var(--primary); }
+  .u2 .t-hrs-num { color:var(--ruby); }
+  .u3 .t-hrs-num { color:var(--accent); }
+
+  /* CO TABLE */
+  .co-wrap { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .co-table { width:100%; border-collapse:collapse; }
+  .co-table thead th { background:var(--primary); color:#fff; font-family:'Source Code Pro',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 20px; text-align:left; font-weight:500; }
+  .co-table tbody tr:nth-child(even) td { background:var(--primary-lt); }
+  .co-table tbody tr:hover td { background:var(--primary-mid); transition:background 0.15s; }
+  .co-table td { padding:13px 20px; border-top:1px solid var(--border-soft); font-size:14px; vertical-align:middle; }
+  .co-id { font-family:'Source Code Pro',monospace; font-size:12px; font-weight:500; color:var(--primary); white-space:nowrap; }
+
+  /* LAB TABLE */
+  .lab-wrap { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .lab-table { width:100%; border-collapse:collapse; }
+  .lab-table thead th { background:var(--accent); color:#fff; font-family:'Source Code Pro',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; padding:13px 20px; text-align:left; font-weight:500; }
+  .lab-table tbody tr:nth-child(even) td { background:var(--accent-lt); }
+  .lab-table tbody tr:hover td { background:var(--accent-mid); transition:background 0.15s; }
+  .lab-table td { padding:13px 20px; border-top:1px solid var(--border-soft); font-size:14px; vertical-align:middle; }
+  .lab-cap { font-family:'Source Code Pro',monospace; font-size:11.5px; color:var(--accent); font-weight:500; }
+  .lab-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:8px; vertical-align:middle; }
+
+  /* FEED FORWARD */
+  .ff-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:14px; }
+  .ff-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:18px 18px 16px; box-shadow:var(--shadow-sm); transition:box-shadow 0.2s, transform 0.2s; position:relative; overflow:hidden; }
+  .ff-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--primary), var(--accent)); }
+  .ff-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+  .ff-from { font-size:12.5px; color:var(--ink-soft); margin-bottom:8px; line-height:1.4; }
+  .ff-arrow-row { display:flex; align-items:center; gap:8px; }
+  .ff-arrow-ico { width:22px; height:22px; border-radius:50%; background:var(--primary-lt); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+  .ff-to { font-family:'Playfair Display',serif; font-size:14px; font-weight:700; color:var(--primary); }
+
+  /* FOOTER */
+  .doc-footer { background:var(--surface-alt); border-top:2px solid var(--border); text-align:center; padding:24px; font-family:'Source Code Pro',monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  .hero-inner { animation:fadeUp 0.55s ease both; }
+  .unit-card { animation:fadeUp 0.45s ease both; }
+  .unit-card:nth-child(1) { animation-delay:0.05s; }
+  .unit-card:nth-child(2) { animation-delay:0.12s; }
+  .unit-card:nth-child(3) { animation-delay:0.19s; }
+  .ff-card { animation:fadeUp 0.4s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width:800px) {
+    .hero { padding:36px 24px 32px; }
+    .page { padding:0 20px 60px; }
+    .tab-nav-inner { padding:0 20px; }
+    .phil-grid { grid-template-columns:1fr; }
+    .topic { grid-template-columns:44px 1fr 48px; }
+    .ff-cards { grid-template-columns:1fr 1fr; }
+    .meta-item { flex:1 1 110px; }
+  }
+  @media (max-width:480px) {
+    .ff-cards { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span></span>KLE Technological University · Dept. of Automation &amp; Robotics Engineering
+    </div>
+    <h1>Electronics for <em>Robotics</em><br>and Automation</h1>
+    <p class="hero-sub">Robotics-Native Block Approach &nbsp;·&nbsp; Course Code: 18EARF201</p>
+    <div class="meta-strip">
+      <div class="meta-item"><div class="meta-lbl">Course Code</div><div class="meta-val">18EARF201</div></div>
+      <div class="meta-item"><div class="meta-lbl">L-T-P</div><div class="meta-val">4-0-0</div></div>
+      <div class="meta-item"><div class="meta-lbl">Credits</div><div class="meta-val">4</div></div>
+      <div class="meta-item"><div class="meta-lbl">Contact Hrs</div><div class="meta-val">50</div></div>
+      <div class="meta-item"><div class="meta-lbl">ISA Marks</div><div class="meta-val">50</div></div>
+      <div class="meta-item"><div class="meta-lbl">ESA Marks</div><div class="meta-val">50</div></div>
+      <div class="meta-item"><div class="meta-lbl">Total Marks</div><div class="meta-val">100</div></div>
+      <div class="meta-item"><div class="meta-lbl">Exam Duration</div><div class="meta-val">3 Hours</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" onclick="scrollToSection('philosophy',this)">Philosophy</button>
+    <button class="tab-btn" onclick="scrollToSection('contents',this)">Contents</button>
+    <button class="tab-btn" onclick="scrollToSection('outcomes',this)">Course Outcomes</button>
+    <button class="tab-btn" onclick="scrollToSection('lab',this)">Lab Component</button>
+    <button class="tab-btn" onclick="scrollToSection('feedforward',this)">Feed Forward</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- PHILOSOPHY -->
+  <div id="philosophy">
+    <div class="sec-head">
+      <div class="sec-badge">01</div>
+      <div class="sec-title">Course Philosophy</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-card teal">
+        <div class="phil-icon">🤖</div>
+        <h3>Block-Level Robotics Approach</h3>
+        <p>This course is redesigned specifically for Automation and Robotics students. Unlike traditional Analog &amp; Digital Electronics courses focused on semiconductor theory and derivations, this course teaches <strong>Electronics for Intelligent Machines</strong> — covering robotic sensing systems, embedded interfaces, machine decision systems, motion electronics, robotic signal pipelines, and communication systems.</p>
+        <p style="margin-top:10px;">The objective is <strong>NOT</strong> to produce circuit designers, but to develop <strong>Automation and Robotics Systems Engineers.</strong></p>
+      </div>
+      <div class="phil-card amber">
+        <div class="phil-icon">🔗</div>
+        <h3>Feeds Forward Into</h3>
+        <p>This course is a strong prerequisite and feeds directly into higher-semester courses:</p>
+        <div class="tag-cloud">
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">Microcontrollers</span>
+          <span class="tag">PLC Systems</span>
+          <span class="tag">Motion Control</span>
+          <span class="tag">ROS</span>
+          <span class="tag">Autonomous Robotics</span>
+          <span class="tag">Machine Vision</span>
+          <span class="tag">Industrial Automation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENTS -->
+  <div id="contents">
+    <div class="sec-head">
+      <div class="sec-badge">02</div>
+      <div class="sec-title">Course Contents</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="units-stack">
+
+      <div class="unit-card u1">
+        <div class="unit-hdr">
+          <div class="unit-hdr-left">
+            <span class="unit-pill">Unit 1</span>
+            <span class="unit-name">Robotic Sensing &amp; Signal Interface Systems</span>
+          </div>
+          <span class="unit-hrs-badge">20 Hrs</span>
+        </div>
+        <div class="topic">
+          <div class="t-num">1.0</div>
+          <div class="t-body">
+            <div class="t-name">Physical Signals and Robotic Sensor Systems</div>
+            <div class="t-desc">Physical signals in robotics, analog and digital signals, continuous and discrete signals, sensor output characteristics, signal range and sensitivity. Robotic sensor systems: proximity sensors, ultrasonic sensors, infrared sensors, encoders, IMU systems, industrial sensors. Signal challenges in robotic systems: noise, drift, interference, environmental effects and sensor calibration concepts. Robotics applications: mobile robot sensing, industrial automation sensing, robotic perception pipelines.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">7</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+        <div class="topic">
+          <div class="t-num">2.0</div>
+          <div class="t-body">
+            <div class="t-name">Signal Conditioning and Embedded Analog Interface Systems</div>
+            <div class="t-desc">Need for signal conditioning, amplification systems, signal filtering, noise suppression, signal stabilization, isolation systems. Operational amplifier systems: amplification applications, comparator systems, buffer systems, summing systems and filtering applications. Embedded analog interface systems, sensor signal acquisition, industrial signal interfaces and protection systems. Robotics applications: ultrasonic sensor stabilization, IMU signal conditioning and embedded robotic signal systems.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">7</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+        <div class="topic">
+          <div class="t-num">3.0</div>
+          <div class="t-body">
+            <div class="t-name">ADC, DAC and Embedded Sensor Interface Systems</div>
+            <div class="t-desc">ADC concepts, sampling systems, quantization concepts, resolution and accuracy, embedded data acquisition systems. DAC concepts, embedded output systems and signal reconstruction. GPIO concepts, sensor interfacing, embedded signal acquisition and physical-to-digital conversion systems. Robotics applications: embedded robotic feedback systems, encoder interfacing and robotic signal pipelines.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">6</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+      </div>
+
+      <div class="unit-card u2">
+        <div class="unit-hdr">
+          <div class="unit-hdr-left">
+            <span class="unit-pill">Unit 2</span>
+            <span class="unit-name">Robotic Decision Systems &amp; Motion Electronics</span>
+          </div>
+          <span class="unit-hrs-badge">18 Hrs</span>
+        </div>
+        <div class="topic">
+          <div class="t-num">4.0</div>
+          <div class="t-body">
+            <div class="t-name">Embedded Logic Systems and Machine Decisions</div>
+            <div class="t-desc">Digital states, binary logic systems, embedded decision logic, active high and active low systems. AND, OR and NOT logic systems, universal gate concepts, embedded safety logic and interlock systems. Embedded robotic decision architectures, obstacle detection logic, embedded triggering systems and autonomous logic behavior. Robotics applications: line-following robots, obstacle avoidance systems and industrial automation logic.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">6</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+        <div class="topic">
+          <div class="t-num">5.0</div>
+          <div class="t-body">
+            <div class="t-name">Sequential Systems and Robotic State Machines</div>
+            <div class="t-desc">Sequential behavior, embedded state systems, timing systems and synchronization systems. Flip-flop concepts, embedded memory systems, counters, timing systems and shift register systems. Robotic state machines, finite state systems, machine sequencing and embedded robotic behavior coordination. Robotics applications: robot operation states, pick-and-place sequencing and mobile robot state transitions.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">6</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+        <div class="topic">
+          <div class="t-num">6.0</div>
+          <div class="t-body">
+            <div class="t-name">Motion Electronics and Embedded Actuation Systems</div>
+            <div class="t-desc">Switching concepts, MOSFET switching systems, power transistor concepts and embedded switching systems. H-bridge systems, PWM generation, embedded motion control and driver systems. Embedded actuation systems: DC motor interfaces, servo systems, protection systems and motion signal pipelines. Robotics applications: mobile robot drive systems, robotic arm actuation and industrial robotic motion systems.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">6</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+      </div>
+
+      <div class="unit-card u3">
+        <div class="unit-hdr">
+          <div class="unit-hdr-left">
+            <span class="unit-pill">Unit 3</span>
+            <span class="unit-name">Embedded Robotic System Integration</span>
+          </div>
+          <span class="unit-hrs-badge">12 Hrs</span>
+        </div>
+        <div class="topic">
+          <div class="t-num">7.0</div>
+          <div class="t-body">
+            <div class="t-name">Embedded Communication and Distributed Robotic Systems</div>
+            <div class="t-desc">UART, SPI and I2C communication systems, embedded communication pipelines. Distributed robotic systems, sensor communication systems, multi-device robotic systems and industrial IO systems. Robotics applications: multi-sensor robotic systems, embedded robotic nodes and industrial robotic communication architectures.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">5</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+        <div class="topic">
+          <div class="t-num">8.0</div>
+          <div class="t-body">
+            <div class="t-name">Integrated Robotics Electronic Architectures</div>
+            <div class="t-desc">Sensor-to-actuator systems, embedded robotic architectures, robotic signal flow and distributed signal systems. Robotics system integration: sensing systems, embedded intelligence systems, motion systems and communication systems. Reliability and debugging: signal tracing, embedded debugging, fault isolation and reliability concepts. Robotics applications: autonomous robotic subsystems, industrial robotic integration and intelligent automation systems.</div>
+          </div>
+          <div class="t-hrs"><div class="t-hrs-num">7</div><div class="t-hrs-lbl">Hrs</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COURSE OUTCOMES -->
+  <div id="outcomes">
+    <div class="sec-head">
+      <div class="sec-badge">03</div>
+      <div class="sec-title">Course Outcomes</div>
+      <div class="sec-line"></div>
+    </div>
+    <p style="font-size:14px;color:var(--ink-soft);margin-bottom:16px;">At the end of the course, students shall be able to:</p>
+    <div class="co-wrap">
+      <table class="co-table">
+        <thead><tr><th style="width:100px;">CO No.</th><th>Course Outcome</th></tr></thead>
+        <tbody>
+          <tr><td class="co-id">CO1</td><td>Understand robotic sensing and electronic signal systems.</td></tr>
+          <tr><td class="co-id">CO2</td><td>Interface sensors and embedded systems.</td></tr>
+          <tr><td class="co-id">CO3</td><td>Understand machine decision logic and robotic state systems.</td></tr>
+          <tr><td class="co-id">CO4</td><td>Implement motion electronics and embedded actuation systems.</td></tr>
+          <tr><td class="co-id">CO5</td><td>Analyze robotic signal flow and embedded communication architectures.</td></tr>
+          <tr><td class="co-id">CO6</td><td>Integrate sensing, processing and actuation into robotic subsystems.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LAB -->
+  <div id="lab">
+    <div class="sec-head">
+      <div class="sec-badge">04</div>
+      <div class="sec-title">Suggested Laboratory Component</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="lab-wrap">
+      <table class="lab-table">
+        <thead><tr><th>Experiment</th><th>Robotics Capability Developed</th></tr></thead>
+        <tbody>
+          <tr><td>Ultrasonic sensor interfacing</td><td><span class="lab-dot"></span><span class="lab-cap">Robotic sensing</span></td></tr>
+          <tr><td>Encoder acquisition systems</td><td><span class="lab-dot"></span><span class="lab-cap">Motion feedback</span></td></tr>
+          <tr><td>Signal filtering systems</td><td><span class="lab-dot"></span><span class="lab-cap">Sensor conditioning</span></td></tr>
+          <tr><td>PWM motor speed control</td><td><span class="lab-dot"></span><span class="lab-cap">Embedded actuation</span></td></tr>
+          <tr><td>Motor driver implementation</td><td><span class="lab-dot"></span><span class="lab-cap">Motion systems</span></td></tr>
+          <tr><td>Embedded obstacle detection</td><td><span class="lab-dot"></span><span class="lab-cap">Machine decision logic</span></td></tr>
+          <tr><td>Embedded communication systems</td><td><span class="lab-dot"></span><span class="lab-cap">Distributed robotics</span></td></tr>
+          <tr><td>Mini robotic subsystem integration</td><td><span class="lab-dot"></span><span class="lab-cap">Systems integration</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FEED FORWARD -->
+  <div id="feedforward">
+    <div class="sec-head">
+      <div class="sec-badge">05</div>
+      <div class="sec-title">Feed Forward into Higher Semester Courses</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="ff-cards">
+      <div class="ff-card"><div class="ff-from">Sensor systems</div><div class="ff-arrow-row"><div class="ff-arrow-ico">→</div><div class="ff-to">Machine Vision</div></div></div>
+      <div class="ff-card"><div class="ff-from">ADC / DAC systems</div><div class="ff-arrow-row"><div class="ff-arrow-ico">→</div><div class="ff-to">Embedded Systems</div></div></div>
+      <div class="ff-card"><div class="ff-from">Logic systems</div><div class="ff-arrow-row"><div class="ff-arrow-ico">→</div><div class="ff-to">PLC Systems</div></div></div>
+      <div class="ff-card"><div class="ff-from">State machines</div><div class="ff-arrow-row"><div class="ff-arrow-ico">→</div><div class="ff-to">Autonomous Systems</div></div></div>
+      <div class="ff-card"><div class="ff-from">PWM and H-bridges</div><div class="ff-arrow-row"><div class="ff-arrow-ico">→</div><div class="ff-to">Motion Control</div></div></div>
+      <div class="ff-card"><div class="ff-from">Communication systems</div><div class="ff-arrow-row"><div class="ff-arrow-ico">→</div><div class="ff-to">ROS and IIoT</div></div></div>
+      <div class="ff-card"><div class="ff-from">System integration</div><div class="ff-arrow-row"><div class="ff-arrow-ico">→</div><div class="ff-to">Autonomous Robotics</div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="doc-footer">
+  18EARF201 &nbsp;·&nbsp; Department of Automation &amp; Robotics Engineering &nbsp;·&nbsp; KLE Technological University &nbsp;·&nbsp; CARR Lab
+</footer>
+
+<script>
+  function scrollToSection(id, btn) {
+    document.getElementById(id).scrollIntoView({ behavior:'smooth', block:'start' });
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const sections = ['philosophy','contents','outcomes','lab','feedforward'];
+  const btns = document.querySelectorAll('.tab-btn');
+  window.addEventListener('scroll', () => {
+    let current = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 120) current = id;
+    });
+    btns.forEach((b,i) => b.classList.toggle('active', sections[i] === current));
+  });
+</script>
+</body>
+</html>
